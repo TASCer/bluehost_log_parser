@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 from bluehost_log_parser import (
     fetch_server_logs,
     fetch_source_whois,
-    parse_logs,
+    parse_server_logs,
     unzip_server_logs,
 )
 from bluehost_log_parser.database import (
@@ -102,7 +102,9 @@ def main(month: int | None = None, year: int | None = None) -> None:
         )
 
         source_ips, public_processed_logs, my_processed_logs = (
-            parse_logs.start_processing(unzipped_log_files, month_name_abbr, year_2_str)
+            parse_server_logs.start_processing(
+                unzipped_log_files, month_name_abbr, year_2_str
+            )
         )
 
         unique_sources: set = set(source_ips)
