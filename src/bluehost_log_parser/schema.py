@@ -37,6 +37,11 @@ class LogEntry(BaseModel):
         if value.startswith("/:"):
             value = value.replace("/:", "")
             return value
+        if len(value) > 120:
+            if ".aspx" in value or "aspnet" in value:
+                value = "POSSIBLE IIS ATTACK"
+
+            return value
 
         return value
 
